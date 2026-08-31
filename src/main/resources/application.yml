@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: multi-agent-ecommerce-java
+  jackson:
+    default-property-inclusion: non_null
+    property-naming-strategy: SNAKE_CASE
+  ai:
+    model:
+      chat: ${SPRING_AI_MODEL_CHAT:none}
+      embedding: ${SPRING_AI_MODEL_EMBEDDING:none}
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${ECOM_LLM_API_KEY:disabled}
+      base-url: ${ECOM_LLM_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${ECOM_LLM_MODEL:gpt-4o-mini}
+          temperature: 0.4
+
+app:
+  agent:
+    timeout: 5s
+    max-attempts: 2
+    retry-backoff: 100ms
+    worker-count: 8
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful

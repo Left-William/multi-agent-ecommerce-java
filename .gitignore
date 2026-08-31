@@ -1,37 +1,20 @@
-# Environment
+# Secrets and local configuration
 .env
 *.env.local
 
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-.venv/
-venv/
-
-# Java
+# Java and Maven
 target/
 *.class
 *.jar
+
+# IDE
 .idea/
 *.iml
-
-# Go
-bin/
-
-# Database
-*.db
-*.sqlite3
+.vscode/
 
 # OS
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
-.cursor/
 
 # Docker
 docker-compose.override.yml
